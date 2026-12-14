@@ -2,17 +2,17 @@
 
 
 
-\- \*\*KHACH\_HANG\*\* (<u>MaKH</u>, HoTen, SoDienThoai, DiemTichLuy, GhiChu)
+\- **KHACH_HANG** (MaKH, HoTen, SoDienThoai, DiemTichLuy, GhiChu)
 
-\- \*\*NHAN\_VIEN\*\* (<u>MaNV</u>, HoTen, ChucVu, SoDienThoai, NgayVaoLam, TrangThai)
+\- **NHAN_VIEN** (MaNV, HoTen, ChucVu, SoDienThoai, NgayVaoLam, TrangThai)
 
-\- \*\*LOAI\_BAN\*\* (<u>MaLoaiBan</u>, TenLoai, DonGiaGio)
+\- **LOAI_BAN** (MaLoaiBan, TenLoai, DonGiaGio)
 
-\- \*\*BAN\_BIA\*\* (<u>MaBan</u>, TenBan, \*MaLoaiBan\*, TrangThai)
+\- **BAN_BIA** (MaBan, TenBan, MaLoaiBan, TrangThai)
 
-\- \*\*DICH\_VU\*\* (<u>MaDV</u>, TenDV, DonViTinh, DonGia, SoLuongTon)
+\- **DICH_VU** (MaDV, TenDV, DonViTinh, DonGia, SoLuongTon)
 
-\- \*\*HOA\_DON\*\* (<u>MaHD</u>, \*MaBan\*, \*MaKH\*, \*MaNV\*, ThoiGianBatDau, ThoiGianKetThuc, TienBan, TienDichVu, GiamGia, TongTien, TrangThai)
+\- **HOA_DON** (MaHD, MaBan, MaKH, MaNV, ThoiGianBatDau, ThoiGianKetThuc, TienBan, TienDichVu, GiamGia, TongTien, TrangThai)
 
-\- \*\*CHI\_TIET\_HOA\_DON\_DV\*\* (<u>\*MaHD\*</u>, <u>\*MaDV\*</u>, SoLuong, DonGiaLucBan, ThanhTien)
+\- **CHI_TIET_HOA_DON_DV** (MaHD, MaDV, SoLuong, DonGiaLucBan, ThanhTien)
 
