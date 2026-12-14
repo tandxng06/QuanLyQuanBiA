@@ -1,0 +1,90 @@
+IF DB_ID(N'QuanLyQuanBiA') IS NULL
+BEGIN
+    CREATE DATABASE QuanLyQuanBiA;
+END
+GO
+
+USE QuanLyQuanBiA;
+GO
+
+CREATE TABLE KhuVuc (
+    MaKhuVuc INT IDENTITY(1,1) PRIMARY KEY,
+    TenKhuVuc NVARCHAR(100) NOT NULL UNIQUE,
+    MoTa NVARCHAR(255) NULL
+);
+GO
+
+CREATE TABLE LoaiBan (
+    MaLoaiBan INT IDENTITY(1,1) PRIMARY KEY,
+    TenLoaiBan NVARCHAR(100) NOT NULL UNIQUE,
+    DonGiaGio DECIMAL(12,2) NOT NULL CHECK (DonGiaGio > 0)
+);
+GO
+
+CREATE TABLE BanBiA (
+    MaBan INT IDENTITY(1,1) PRIMARY KEY,
+    TenBan NVARCHAR(100) NOT NULL UNIQUE,
+    MaKhuVuc INT NOT NULL,
+    MaLoaiBan INT NOT NULL,
+    TrangThai NVARCHAR(30) NOT NULL DEFAULT N'Trong'
+        CHECK (TrangThai IN (N'Trong', N'DangChoi', N'BaoTri')),
+    CONSTRAINT FK_BanBiA_KhuVuc FOREIGN KEY (MaKhuVuc) REFERENCES KhuVuc(MaKhuVuc),
+    CONSTRAINT FK_BanBiA_LoaiBan FOREIGN KEY (MaLoaiBan) REFERENCES LoaiBan(MaLoaiBan)
+);
+GO
+
+CREATE TABLE KhachHang (
+    MaKhachHang INT IDENTITY(1,1) PRIMARY KEY,
+    HoTen NVARCHAR(100) NOT NULL,
+    SoDienThoai VARCHAR(15) NOT NULL UNIQUE,
+    DiemTichLuy INT NOT NULL DEFAULT 0 CHECK (DiemTichLuy >= 0)
+);
+GO
+
+CREATE TABLE NhanVien (
+    MaNhanVien INT IDENTITY(1,1) PRIMARY KEY,
+    HoTen NVARCHAR(100) NOT NULL,
+    ChucVu NVARCHAR(50) NOT NULL,
+    SoDienThoai VARCHAR(15) NOT NULL UNIQUE,
+    TrangThaiHoatDong BIT NOT NULL DEFAULT 1
+);
+GO
+
+CREATE TABLE DichVu (
+    MaDichVu INT IDENTITY(1,1) PRIMARY KEY,
+    TenDichVu NVARCHAR(100) NOT NULL UNIQUE,
+    DonGia DECIMAL(12,2) NOT NULL CHECK (DonGia >= 0),
+    SoLuongTon INT NOT NULL DEFAULT 0 CHECK (SoLuongTon >= 0)
+);
+GO
+
+CREATE TABLE PhienChoi (
+    MaPhien INT IDENTITY(1,1) PRIMARY KEY,
+    MaBan INT NOT NULL,
+    MaKhachHang INT NULL,
+    MaNhanVien INT NOT NULL,
+    GioBatDau DATETIME NOT NULL DEFAULT GETDATE(),
+    GioKetThuc DATETIME NULL,
+    TienGio DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (TienGio >= 0),
+    TienDichVu DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (TienDichVu >= 0),
+    TongTien DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (TongTien >= 0),
+    TrangThai NVARCHAR(20) NOT NULL DEFAULT N'DangChoi'
+        CHECK (TrangThai IN (N'DangChoi', N'DaThanhToan', N'Huy')),
+    CONSTRAINT FK_PhienChoi_Ban FOREIGN KEY (MaBan) REFERENCES BanBiA(MaBan),
+    CONSTRAINT FK_PhienChoi_KhachHang FOREIGN KEY (MaKhachHang) REFERENCES KhachHang(MaKhachHang),
+    CONSTRAINT FK_PhienChoi_NhanVien FOREIGN KEY (MaNhanVien) REFERENCES NhanVien(MaNhanVien),
+    CONSTRAINT CHK_PhienChoi_ThoiGian CHECK (GioKetThuc IS NULL OR GioKetThuc >= GioBatDau)
+);
+GO
+
+CREATE TABLE ChiTietDichVu (
+    MaChiTiet INT IDENTITY(1,1) PRIMARY KEY,
+    MaPhien INT NOT NULL,
+    MaDichVu INT NOT NULL,
+    SoLuong INT NOT NULL CHECK (SoLuong > 0),
+    DonGiaLucBan DECIMAL(12,2) NOT NULL CHECK (DonGiaLucBan >= 0),
+    ThanhTien AS (CAST(SoLuong * DonGiaLucBan AS DECIMAL(12,2))) PERSISTED,
+    CONSTRAINT FK_ChiTietDichVu_Phien FOREIGN KEY (MaPhien) REFERENCES PhienChoi(MaPhien) ON DELETE CASCADE,
+    CONSTRAINT FK_ChiTietDichVu_DichVu FOREIGN KEY (MaDichVu) REFERENCES DichVu(MaDichVu)
+);
+GO
